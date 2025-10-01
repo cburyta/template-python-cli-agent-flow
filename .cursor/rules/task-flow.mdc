@@ -1,0 +1,15 @@
+---
+alwaysApply: true
+---
+
+When working on plans use the following statuses
+- requests: initial context to create a plan with
+- planning: requests that have clarity, planning is in progress to define the task
+- in-progress: the current task thats in progress, should be only 1 in most cases
+- done: completed tasks
+- on-hold: tasks that may restart
+- canceled: requests or plans that are stopped with no intention to restart
+
+Guidelines
+- track plans in `.tasks`
+- move files to sub-directory applicable to the status (e.g. move to `.tasks/in-progress` when code changes start)
