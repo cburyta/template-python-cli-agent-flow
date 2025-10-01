@@ -1,0 +1,171 @@
+---
+alwaysApply: true
+---
+# My App Project General Rules
+
+## Project Overview
+My App is a Python-based CLI application template for CSV processing. The project uses Poetry for dependency management, Typer for CLI functionality, and includes comprehensive testing and development tooling.
+
+## Directory Structure
+
+### Source Code (`src/`)
+```
+src/
+└── calc/                   # Main application package
+    ├── cli.py               # CLI entry point using Typer
+    ├── config.py            # Configuration management
+    ├── commands/            # CLI command implementations
+    │   ├── ingest.py        # CSV ingestion commands
+    │   ├── check.py         # Basic check commands
+    │   └── process.py       # Data processing commands
+    └── utils/               # Utility modules
+        └── csv_helpers.py   # CSV processing utilities
+```
+
+### Tests (`tests/`)
+```
+tests/
+├── commands/                # Tests for CLI commands
+├── utils/                   # Tests for utility modules
+├── conftest.py             # Pytest configuration and fixtures
+└── sample_data/            # Sample data for testing
+```
+
+> **Testing Guidelines**: Follow established testing patterns with CLIRunner for command testing.
+
+## Project Setup
+
+### Prerequisites
+- Python 3.12+
+- Poetry 2.0.1+
+
+### Installation Steps
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   poetry install
+   ```
+3. Set up environment variables (copy from `env.example`)
+4. Install pre-commit hooks:
+   ```bash
+   poetry run pre-commit install
+   ```
+
+### Development Dependencies
+The project includes several development tools:
+- **mypy**: Static type checking
+- **black**: Code formatting (140 char line length)
+- **isort**: Import sorting
+- **pytest**: Testing framework
+- **pytest-mock**: Mocking utilities
+
+## Code Quality Standards
+
+### Formatting
+- **Black**: 140 character line length, Python 3.12 target
+- **isort**: Configured to work with Black
+- **mypy**: Strict type checking enabled
+
+### Pre-commit Hooks
+Automatically run on commit:
+- Code formatting
+- Import sorting
+- Type checking
+- Trailing whitespace removal
+
+## CLI Usage
+
+The project provides a CLI interface via Typer:
+
+```bash
+poetry run calc --help
+```
+
+Main command namespaces:
+- `ingest`: CSV ingestion commands (read-csv, validate-csv)
+- `check`: Basic check commands (hello, goodbye)
+- `process`: Data processing commands (calculate-average, calculate-max)
+
+## Environment Configuration
+
+### Required Environment Variables
+- `ENVIRONMENT`: Set to 'test' for testing
+- `LOG_LEVEL`: Logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+
+### Configuration Classes
+
+**Good Example:**
+```python
+# src/calc/config.py
+from pydantic_settings import BaseSettings
+
+class Config(BaseSettings):
+    environment: str = "development"
+    log_level: LogLevel = LogLevel.INFO
+
+    class Config:
+        env_file = ".env"
+```
+
+**Bad Example:**
+```python
+# Hardcoded configuration
+ENVIRONMENT = "production"  # Should be configurable
+```
+
+## Best Practices
+
+### Code Organization
+- Follow the established directory structure
+- Mirror source structure in tests
+- Use appropriate pytest markers for test categorization
+
+### CLI Development
+- Use Typer for command structure
+- Test commands with CLIRunner
+- Follow consistent command naming patterns
+- Include helpful command descriptions
+
+### Type Safety
+- Use type hints throughout the codebase
+- Run mypy regularly
+- Fix type errors before committing
+
+### Documentation
+- Update README files when adding new modules
+- Document complex workflows and configurations
+- Maintain clear commit messages
+
+## Development Workflow
+
+### Running Tests
+```bash
+make test-unit          # Run unit tests only
+make test               # Run all tests
+```
+
+### Type Checking
+```bash
+make type-check
+```
+
+### Code Formatting
+```bash
+make format
+```
+
+## Command Structure
+
+### Ingest Commands
+- `read-csv`: Read and display CSV data
+- `validate-csv`: Validate CSV structure
+
+### Check Commands
+- `hello`: Print hello message
+- `goodbye`: Print goodbye message
+
+### Process Commands
+- `calculate-average`: Calculate average of numeric columns
+- `calculate-max`: Calculate maximum of numeric columns
+
+All commands currently contain placeholder implementations with log messages indicating "to be created" for future development.
