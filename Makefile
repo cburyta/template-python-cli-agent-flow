@@ -1,0 +1,18 @@
+.PHONY: type-check test test-unit format install
+
+type-check:
+	poetry run mypy src tests
+
+test:
+	poetry run pytest -s --junit-xml=tests-results.xml
+
+test-unit:
+	poetry run pytest --disable-warnings -s -m "not integration" --junit-xml=tests-results.xml
+
+format:
+	poetry run black src tests
+	poetry run isort src tests
+
+install:
+	poetry install
+	# ideally, also run `poetry run pre-commit install` here
