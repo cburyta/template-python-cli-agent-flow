@@ -1,7 +1,8 @@
-.PHONY: type-check test test-unit format install
+.PHONY: type-check test test-unit format install cleanup
 
 type-check:
-	poetry run mypy src tests
+	poetry run mypy src
+	poetry run mypy tests
 
 test:
 	poetry run pytest -s --junit-xml=tests-results.xml
@@ -16,3 +17,9 @@ format:
 install:
 	poetry install
 	# ideally, also run `poetry run pre-commit install` here
+
+cleanup:
+	rm -rf src/**/__pycache__
+	rm -rf tests/**/__pycache__
+	rm -rf .mypy_cache
+	rm -rf .pytest_cache
