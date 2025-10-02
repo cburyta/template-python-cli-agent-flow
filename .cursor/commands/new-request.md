@@ -2,6 +2,7 @@
 
 Setup a template to define a new request.
 
+- do not start planning, and do not start implentation
 - create a new file (named based on the request) in `.tasks/requests`
 - Use the following as a template for the new file
 - Add a reasonable description (based on the request) as an initial starting point
