@@ -179,10 +179,10 @@ Before proceeding with implementation, the plan ensures:
 
 This command works seamlessly with the `@implement-plan` command:
 
-1. **Create Plan**: Use `@create-plan` to generate comprehensive planning documentation
+1. **Create Plan**: Use `/create-plan` to generate comprehensive planning documentation
 2. **Review & Approve**: Team reviews the plan in `.tasks/planning/`
 3. **Move to Active**: Plan is moved to `.tasks/in-progress/` when implementation begins
-4. **Implement**: Use `@implement-plan` to follow the structured implementation process
+4. **Implement**: Use `/implement-plan` to follow the structured implementation process
 5. **Complete**: Move finished plan to `.tasks/completed/`
 
 This command helps ensure that all development work is thoroughly planned with clear requirements, comprehensive testing approaches, and quality gates before implementation begins, enabling effective team review and approval processes.
