@@ -5,10 +5,10 @@ from typing import Optional
 
 import typer
 
-from .config import Config, LogLevel
-from .commands.ingest import app as ingest_app
 from .commands.check import app as check_app
+from .commands.ingest import app as ingest_app
 from .commands.process import app as process_app
+from .config import Config, LogLevel
 
 app_config = Config()
 

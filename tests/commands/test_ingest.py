@@ -20,15 +20,7 @@ class TestIngestCommands:
 
     def test_read_csv_with_options(self, cli_runner: CliRunner, sample_csv_path):
         """Test read-csv command with options."""
-        result = cli_runner.invoke(
-            app,
-            [
-                "ingest", "read-csv",
-                str(sample_csv_path),
-                "--delimiter", ";",
-                "--no-show-preview"
-            ]
-        )
+        result = cli_runner.invoke(app, ["ingest", "read-csv", str(sample_csv_path), "--delimiter", ";", "--no-show-preview"])
 
         assert result.exit_code == 0
         assert "Delimiter: ;" in result.stdout
@@ -45,14 +37,7 @@ class TestIngestCommands:
 
     def test_validate_csv_with_strict(self, cli_runner: CliRunner, sample_csv_path):
         """Test validate-csv command with strict mode."""
-        result = cli_runner.invoke(
-            app,
-            [
-                "ingest", "validate-csv",
-                str(sample_csv_path),
-                "--strict"
-            ]
-        )
+        result = cli_runner.invoke(app, ["ingest", "validate-csv", str(sample_csv_path), "--strict"])
 
         assert result.exit_code == 0
         assert "Strict mode: True" in result.stdout

@@ -45,6 +45,8 @@ poetry run calc ingest validate-csv sample_data/sample.csv
 
 # Process commands
 poetry run calc process calculate-average sample_data/sample.csv
+poetry run calc process calculate-average sample_data/sample.csv --column age
+poetry run calc process calculate-average sample_data/sample_large.csv --by department
 poetry run calc process calculate-max sample_data/sample.csv --column age
 ```
 
@@ -59,8 +61,8 @@ poetry run calc process calculate-max sample_data/sample.csv --column age
 - `goodbye`: Print a goodbye message
 
 ### Process Namespace
-- `calculate-average`: Calculate average of numeric columns
-- `calculate-max`: Calculate maximum value of numeric columns
+- `calculate-average`: Calculate average of numeric columns with options for specific columns and grouping
+- `calculate-max`: Calculate maximum value of numeric columns (placeholder implementation)
 
 ## Development
 
